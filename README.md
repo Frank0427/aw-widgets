@@ -1,6 +1,8 @@
 # AW Widgets
 
-Native macOS **WidgetKit** extension that shows **screen time per ActivityWatch category**.
+See how you spend your time on your Mac with native [ActivityWatch](https://activitywatch.net/) desktop widgets. Compare categories across the week or focus on one category to see its breakdown by hour. The widgets use your existing category rules and colors.
+
+This standalone WidgetKit app builds on [0xbrayo/aw-widgets](https://github.com/0xbrayo/aw-widgets). It reads data from your local ActivityWatch server. You don't need to modify ActivityWatch.
 
 ## Where did your week go?
 
@@ -12,56 +14,30 @@ Follow the blue segments in **All**. They add up to **26h 59m** of Work. Click *
 
 The **large** widget pairs each color with a category, percentage, and total. The **medium** keeps the chart and controls in half the space. Use **small** widgets to follow individual categories side by side.
 
-### Set up your view
+## Install from source
 
-Right-click the widget and choose **Edit Widget**. Pick a category and a time range. AW Widgets uses your existing ActivityWatch rules and colors.
+You'll need macOS 14 or later, Xcode 16 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). Start ActivityWatch and check that the [local dashboard](http://127.0.0.1:5600) opens.
+
+```bash
+git clone https://github.com/Frank0427/aw-widgets.git
+cd aw-widgets
+xcodegen generate
+open AWWidgets.xcodeproj
+```
+
+In Xcode, select the **AWWidgets** scheme and **My Mac**, then press **⌘R**. The app runs in the background without a Dock icon.
+
+On Apple silicon, you can also run `make run` from the repository directory. **This replaces any existing `/Applications/AWWidgets.app`** with a local debug build and launches it.
+
+## Add a widget
+
+1. Right-click the desktop and choose **Edit Widgets**.
+2. Search for **AW Categories** and add a small, medium, or large widget.
+3. Right-click the widget and choose **Edit Widget** to set the category, time range, and AFK filtering.
 
 <img src="docs/images/widget-settings.png" width="396" alt="Example settings with Work, Week, Exclude AFK Time off, and Automatic widget slot">
 
 *Illustration of the widget settings. The macOS panel may look different.*
-
-On medium and large widgets, click **All** or **Focus** to switch views. Click **T** for today’s hourly chart or **W** to return to the week.
-
-## Requirements
-
-- macOS 14+
-- [ActivityWatch](https://activitywatch.net) running locally (`http://127.0.0.1:5600`)
-- Xcode 16+ (and [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`)
-
-## Quick start
-
-```bash
-# Generate the Xcode project (after editing project.yml)
-xcodegen generate
-
-# Build
-xcodebuild -scheme AWWidgets -configuration Debug \
-  -destination 'platform=macOS,arch=arm64' \
-  -derivedDataPath ./DerivedData \
-  CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO build
-
-# Install and run so macOS discovers the widget extension
-make run
-```
-
-Or open `AWWidgets.xcodeproj` in Xcode and Run (`⌘R`).
-
-## Install a release
-
-1. Download `AWWidgets-macos-universal.zip` from the latest [GitHub release](../../releases/latest).
-2. Unzip it and move `AWWidgets.app` to `/Applications`.
-3. Open the app once, then add **AW Categories** from Notification Center's **Edit Widgets** screen.
-4. The release is not notarized. On first launch, Control-click `AWWidgets.app`, choose **Open**, then confirm **Open**.
-
-Create a release by pushing a version tag such as `v0.1.0`; GitHub Actions builds and attaches the universal macOS archive.
-
-### Add the widget
-
-1. Run `make run` to install **AWWidgets** in `/Applications` and register the extension. It runs in the background with no menu bar or Dock icon.
-2. Right-click the desktop / Notification Center → **Edit Widgets**.
-3. Search for **AW Categories**.
-4. Add Small / Medium / Large.
-5. Right-click the widget and choose **Edit Widget**.
 
 ### Focus on one category
 
@@ -114,4 +90,4 @@ Run `make test` to check category totals, AFK query selection and day boundaries
 
 ## License
 
-MIT (or match your preference).
+The [upstream README](https://github.com/0xbrayo/aw-widgets/blob/6c02f709beb0121f5f8abc4a5e1b6de4cf71d94f/README.md#license) states “MIT (or match your preference).” This fork retains that notice pending clarification.

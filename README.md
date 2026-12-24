@@ -90,4 +90,4 @@ Run `make test` to check category totals, AFK query selection and day boundaries
 
 ## License
 
-The [upstream README](https://github.com/0xbrayo/aw-widgets/blob/6c02f709beb0121f5f8abc4a5e1b6de4cf71d94f/README.md#license) states “MIT (or match your preference).” This fork retains that notice pending clarification.
+[MIT](LICENSE)
